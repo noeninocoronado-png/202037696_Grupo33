@@ -1,7 +1,7 @@
 # Sistema de monitoreo para planta solar fotovoltaica
 
 Curso: Lenguajes Interpretados (202037696) - UNAD
-Grupo: 2204
+Grupo: 33
 Autor: Noe Niño Coronado
 
 ## Descripción
