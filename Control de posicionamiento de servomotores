@@ -1,0 +1,20 @@
+def procesar_coordenadas_servo_optimizado():
+    """Procesa los ángulos de los servomotores."""
+    angulos_enteros = [
+        int(angulo) for angulo in angulos_eje_robot
+    ]
+
+    return angulos_enteros
+%%timeit -n 5 -r 3
+
+procesar_coordenadas_servo_optimizado()
+
+resultado_optimizado = procesar_coordenadas_servo_optimizado()
+
+print("Cantidad de ángulos:", len(resultado_optimizado))
+print("Primeros 10 resultados:", resultado_optimizado[:10])
+
+print(
+    "¿Resultados iguales?:",
+    resultado_original == resultado_optimizado
+)
