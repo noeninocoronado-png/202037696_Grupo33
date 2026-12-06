@@ -1,20 +1,58 @@
-def procesar_coordenadas_servo_optimizado():
-    """Procesa los ángulos de los servomotores."""
-    angulos_enteros = [
-        int(angulo) for angulo in angulos_eje_robot
-    ]
+"""Optimizacion de CPU en el posicionamiento de servomotores robóticos.
 
+Compara la version original, que convierte cada angulo a texto y luego
+a entero, contra la version optimizada, que lo convierte directamente.
+
+Curso: Lenguajes Interpretados (202037696) - UNAD
+Grupo 33
+"""
+
+import timeit
+
+REPETICIONES = 15
+ANGULOS_EJE_ROBOT = [45.5, 90.2, 12.3, 179.9] * 4000
+
+
+def procesar_coordenadas_servo(angulos):
+    """Version original: convierte cada angulo a texto y luego a entero."""
+    angulos_enteros = []
+    for angulo in angulos:
+        cadena_texto = str(angulo)
+        parte_entera = cadena_texto.split(".")[0]
+        angulos_enteros.append(int(parte_entera))
     return angulos_enteros
-%%timeit -n 5 -r 3
 
-procesar_coordenadas_servo_optimizado()
 
-resultado_optimizado = procesar_coordenadas_servo_optimizado()
+def procesar_coordenadas_servo_optimizado(angulos):
+    """Version optimizada: convierte cada angulo directamente a entero."""
+    return [int(angulo) for angulo in angulos]
 
-print("Cantidad de ángulos:", len(resultado_optimizado))
-print("Primeros 10 resultados:", resultado_optimizado[:10])
 
-print(
-    "¿Resultados iguales?:",
-    resultado_original == resultado_optimizado
-)
+def medir_tiempo(funcion):
+    """Devuelve el tiempo promedio por ejecucion, en microsegundos."""
+    total = timeit.timeit(
+        lambda: funcion(ANGULOS_EJE_ROBOT), number=REPETICIONES
+    )
+    return total / REPETICIONES * 1e6
+
+
+def main():
+    """Compara resultados y tiempo de ambas versiones."""
+    original = procesar_coordenadas_servo(ANGULOS_EJE_ROBOT)
+    optimizado = procesar_coordenadas_servo_optimizado(ANGULOS_EJE_ROBOT)
+    print(f"Cantidad de angulos: {len(optimizado)}")
+    print(f"Resultados iguales: {original == optimizado}")
+
+    tiempo_original = medir_tiempo(procesar_coordenadas_servo)
+    tiempo_optimizado = medir_tiempo(procesar_coordenadas_servo_optimizado)
+    reduccion = (tiempo_original - tiempo_optimizado) / tiempo_original * 100
+
+    print("\n--- Resultados ---")
+    print(f"Original:   {tiempo_original:.0f} us")
+    print(f"Optimizado: {tiempo_optimizado:.0f} us")
+    print(f"Reduccion:  {reduccion:.1f} %")
+    print(f"Veces mas rapido: {tiempo_original / tiempo_optimizado:.1f}x")
+
+
+if __name__ == "__main__":
+    main()
