@@ -4,6 +4,7 @@ Compara la version original, que convierte cada angulo a texto y luego
 a entero, contra la version optimizada, que lo convierte directamente.
 
 Curso: Lenguajes Interpretados (202037696) - UNAD
+Autor: NESTOR FABIAN GOMEZ
 Grupo 33
 """
 
