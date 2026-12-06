@@ -1,20 +1,27 @@
-# Sistema de monitoreo para planta solar fotovoltaica
+# Sistema de monitoreo y control de procesos industriales
 
 Curso: Lenguajes Interpretados (202037696) - UNAD
 Grupo: 33
-Autor: Noe Niño Coronado
+
+## Integrantes y roles
+| Integrante | Rol |
+|---|---|
+| Noe Niño Coronado | Líder de Integración y Auditor PEP 8 |
+| Nestor Fabian Gomez Alvarado | Redactor Técnico y Revisor de Calidad |
 
 ## Descripción
-Sistema en Python que vigila variables críticas de una planta solar:
-voltaje del banco de baterías, registros del controlador Phocos MPPT
-y frecuencia del inversor.
+Sistema en Python que integra módulos de control para procesos
+industriales: una planta solar fotovoltaica, una destiladora de
+bioetanol y un brazo robótico con servomotores.
 
 ## Módulos
-| Archivo | Tarea | Función |
+| Archivo | Autor | Función |
 |---|---|---|
-| `control_banco_baterias.py` | Tarea 2 | Control por umbrales del voltaje del banco |
-| `consulta_phocos_mppt.py` | Tarea 3 | Consulta segura de registros del controlador |
-| `optimizacion_cpu.py` | Tarea 4 | Validación de frecuencia optimizada y medición de CPU |
+| `control_banco_baterias.py` | Noe | Control por umbrales del voltaje del banco de baterías |
+| `consulta_phocos_mppt.py` | Noe | Consulta segura de registros del controlador Phocos MPPT |
+| `optimizacion_cpu.py` | Noe | Validación de frecuencia del inversor optimizada |
+| `control_caudal_destilacion.py` | Nestor | Control de caudal en destiladora de bioetanol |
+| `optimizacion_servomotores.py` | Nestor | Conversión optimizada de ángulos de servomotores |
 
 ## Estándar
 Todo el código sigue PEP 8: 4 espacios de indentación, nombres en
@@ -24,3 +31,5 @@ snake_case, constantes en mayúsculas y líneas de máximo 79 caracteres.
 python control_banco_baterias.py
 python consulta_phocos_mppt.py
 python optimizacion_cpu.py
+python control_caudal_destilacion.py
+python optimizacion_servomotores.py
